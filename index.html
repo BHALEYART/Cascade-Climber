@@ -107,7 +107,7 @@
   </div>
   <div id="msg"></div>
   <div class="controls">
-    <kbd>→</kbd>/<kbd>D</kbd> gas · <kbd>←</kbd>/<kbd>A</kbd> brake/reverse · <kbd>Space</kbd>/<kbd>↑</kbd> hop<br>
+    <kbd>↑</kbd>/<kbd>W</kbd> gas · <kbd>↓</kbd>/<kbd>S</kbd> brake/reverse · <kbd>Space</kbd> hop<br>
     In the air: <kbd>→</kbd> frontflip · <kbd>←</kbd> backflip · <kbd>R</kbd> flip upright · <kbd>Esc</kbd> pause<br>
     You can also drag and drop an image or audio file anywhere on this page.
   </div>
@@ -163,7 +163,7 @@ const touch={gas:false,brake:false};
 let jumpQueued=false;
 addEventListener('keydown',e=>{
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();
-  if(!keys[e.code]&&(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'))jumpQueued=true;
+  if(!keys[e.code]&&e.code==='Space')jumpQueued=true;
   keys[e.code]=true;
   if(!game)return;
   if(e.code==='KeyR'&&game.state==='play')rightJeep(game.jeep,true);
@@ -171,8 +171,10 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{keys[e.code]=false;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;touch.gas=touch.brake=false;});
-const inGas=()=>keys.ArrowRight||keys.KeyD||touch.gas;
-const inBrake=()=>keys.ArrowLeft||keys.KeyA||touch.brake;
+const inGas=()=>keys.ArrowUp||keys.KeyW||keys.ArrowRight||keys.KeyD||touch.gas;
+const inSpinF=()=>keys.ArrowRight||keys.KeyD||touch.gas;
+const inSpinB=()=>keys.ArrowLeft||keys.KeyA||touch.brake;
+const inBrake=()=>keys.ArrowLeft||keys.KeyA||keys.ArrowDown||keys.KeyS||touch.brake;
 function bindTouch(id,on,off){const el=$(id);
   const down=e=>{e.preventDefault();el.classList.add('on');on();try{el.setPointerCapture(e.pointerId);}catch(_){}};
   const up=e=>{el.classList.remove('on');off();};
@@ -263,7 +265,7 @@ function physStep(){
   const grounded=P[0].ground>0||P[1].ground>0;
   const cx=(P[0].x+P[1].x+P[2].x+P[3].x)/4,cy=(P[0].y+P[1].y+P[2].y+P[3].y)/4;
   // air control: torque around the centre
-  if(!grounded){const s=(gas?1:0)-(brk?1:0);
+  if(!grounded){const s=live?(inSpinF()?1:0)-(inSpinB()?1:0):0;
     if(s&&s*J.angVel<MAX_SPIN){const a=s*AIR_SPIN*DT*DT;for(const p of P){const dx=p.x-cx,dy=p.y-cy;p.x+=-dy*a;p.y+=dx*a;}}}
   // hop
   J.jumpCd-=DT;

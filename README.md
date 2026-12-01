@@ -23,10 +23,10 @@ Both modes include a built-in sample (a generated photo and a synthesized beat) 
 
 | Action | Keyboard | Touch |
 |---|---|---|
-| Gas | → / D | ▶ |
-| Brake / reverse | ← / A | ◀ |
-| Hop | Space / ↑ / W | HOP |
-| Frontflip / backflip (in air) | → / ← | ▶ / ◀ |
+| Gas | ↑ / W (→ / D also works) | ▶ |
+| Brake / reverse | ↓ / S (← / A also works) | ◀ |
+| Hop | Space | HOP |
+| Frontflip / backflip (in air) | → / ← (↑ doesn't spin) | ▶ / ◀ |
 | Flip upright | R | — |
 | Pause | Esc / P | II |
 
